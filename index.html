@@ -335,7 +335,9 @@ body {
     const right = m.actualBoundingBoxRight !== undefined ? hx + m.actualBoundingBoxRight : hx + m.width / 2;
     // centre the ink box horizontally and vertically on the heart centre
     const shiftX = hx - (left + right) / 2;
-    const base = hy + (asc - desc) / 2;
+    // centre the whole group (name + ornament line under it) on the heart centre
+    const groupH = asc + fp * 0.28 + FS * 0.6;
+    const base = hy - groupH / 2 + asc;
     ctx.textAlign = 'start';
     const kw = ctx.measureText('К').width;
     const nameLeft = hx - m.width / 2 + shiftX;
@@ -677,7 +679,6 @@ body {
       updateFloaters(dt);
       drawFloaters();
       drawParts();
-      updateDrawButterfly(dt);
     }
     if (t > T_BTN && !btn.classList.contains('show')) btn.classList.add('show');
     requestAnimationFrame(frame);
