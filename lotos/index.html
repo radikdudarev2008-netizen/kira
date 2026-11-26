@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лотос для Киры</title>
+<style>
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; src: url(data:font/woff2;base64,d09GMgABAAAAAAWoABAAAAAACwQAAAVNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgQIcZAZgP1NUQVRAAFQRCAqIdIcaCxAAATYCJAMcBCAFhTYHIAwHGwQJyMSH6LR/OzvF7WzJbKVUQFIhByP53+UBVv7/+5VOFOCcsUjRUXvx805FbwftAq4uSGKWLtiIbRvgbuJVDHSmPNz7YXAARGgxAk4GnfglgIAAxIGmpOWUwLZxWP+eRNulv6qHtmf9wN5+0Oms2OjroerfG/o5Ce0pCPTBJQjsZy2Rwx08CJwe7Udw4HUgKqZUcRGKDzfGIQe83Busj3WZw6dySelFEgQELBpED/bs09jToinG49I9YjoF5V4RJXToLKImSu0HZPPjEcfVIAhP4c2YB6JN4O6OYKJn/Ya8/LxUjINEJX7m73ukRDM5u2P04MaTfi7pavDVJwDzWOLaNaRL14Eco/VuA+t7cqNgjAuppMbCU0ZE+TQSAA+lIw1zUCQ8LbzleRQSNabW1JZKV7y8doH28Y8PP17+ePLj/macN8iB02phxEAvlhryplTDTQtxx6YAZS7h2RBsE6SMUlFXoLqivZdlvJxGRZWPMBhaxmSCgskEe1aiYAqhVMbsy5hCkJgdsxcUgh1TCCWMDMfsBYUm5kznBToBO0HG7ARrZi8YqFuXXw5av367oF5ozh1hmk3L1vmtu7TLTTNWMFSPY5otK+wq5ywXinsPMc0RphkrqDcutVa2dyySFx8W1Ae7WCouLBiWb8kfvejLGvuWzFgqufLiS5ekuRcvXhTUiy1bZ1i0tDDNlSsuCy6fJlMWtlsrZy5bkcw/5oqiS1uLRXXHTrCxb8kKx4pk5cq525TZCjtmU6putaplO9pwStpPdu3R1sI0LeZVawtt9CjNsKv06NrcDPp3Gpgys6cOjH96KqW5oDJV7lDYXBifJjfu3GrWt9Uwf0zV3zWaFrO+FW2O6Y5jKg3yHdNajBscWMIQtwqWGlPQUhBdHBMyvsix4V1rYgxLqchqrY0pjc1vro1MjcFG/c1yWdrp5b8sJH2nuab7nZxm3L6Wt9gzZ8tdKtI4XuRlPobZBadHpMmpSC37y9z2W1GRyuyNcgpOZucclVGR2qxzluYZxFydOM+vxp0XeStnF8/7ZlSk9j8Sgy7AkIjE4dqrnMLTIyK8eJG3KJKZp+hIUQo3n5wd40PS0/1yLZxFp/+kwID6e3rOibKApIHtNrkZTtZLb1YVnOwe6cmLvGU/ybEezlSkthlhLgnWn8zuEZVr1pyZdlSkNsEyxw82VKRevYYVbr7x9aAmOdWdijqWHxwdkrd/fHrNGkUGOotJnduIMn/ejljtl3nMtyQicfZ5XVVwvPmFj0kd1VlkWuM8PM2fiMRqn8zzXyvCiJPP7+z8IwteeBvXochAZzGpcxtRBiYeFWLnJg072eXPWqOYT/o8L4Z0d5oG//Xog0WxFtqJv5/QeKoEga44lXAM/WiKduLvTBrPP8Xar/5tetx+cKRK+4kIEEml9jpZj+QwhOcHpvTwXCisIi4ojzOoRYGPdmKphdzU0swhjCsyE4hcmplHGd6aKVKw0qwDW/xX1kUCYCZDhMF+D8dvMcIxiDBmgpHyPqAYKvRCNyShD3qiCQqo0A1d0BUDw5kD0RcDEAV/RejDayr0Rmdlbm8MRE90Q2Pr/AFQQY4+6I8uSLaglwL1c4R0G5e4fXhvNMHvwFYmBqJ+K6FMlfaHbjO/SkII5AhAAAI33V1SHUs7JXXZRn9tNPKQjzykIhrvinILEGJArC+GKeydT0gIwjgzFBJK0BUqvua2QgEb7IPuUKGRJRIx6Lnh8bkDIMETXdCtdf8gNECORvRBL/gjGfU9rvo7nRqAtGcKA0ZWPUT0+m+eTfsZ0M5EELz+rZx20lr6JwA=) format('woff2'); unicode-range: U+410, U+418, U+41A, U+420; }
+/* Layout: one full-screen canvas stage; a single quiet replay control floats at the bottom. */
+:root {
+  --night: #07040b;
+  --rose: #ff7eb6;
+  --blush: #ffd6e8;
+  --gold: #ffd27a;
+  --ink: #f6e9f0;
+  --font-name: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+  --font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--night);
+  color: var(--ink);
+  overflow: hidden;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-tap-highlight-color: transparent;
+}
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: var(--night); }
+#again {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(8px);
+  font-family: var(--font-name);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--blush);
+  background: rgba(255, 126, 182, 0.08);
+  border: 1px solid rgba(255, 126, 182, 0.45);
+  border-radius: 999px;
+  padding: 8px 22px 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  cursor: pointer;
+}
+#again.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+#again:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<canvas id="stage" aria-label="Лотос из символов распускается и превращается в имя Кира"></canvas>
+<button id="again" type="button">↻ ещё раз</button>
+
+<script>
+(() => {
+  const cv = document.getElementById('stage');
+  const ctx = cv.getContext('2d');
+  const btn = document.getElementById('again');
+  const MONO = getComputedStyle(document.documentElement).getPropertyValue('--font-code').trim() || 'monospace';
+  const NAME = 'КИРА';
+  const NAME_FONT = '"Cormorant Garamond", Georgia, serif';
+  const RAMP = '.:-=+*o%#@';
+  const FLY = '*+x%#@o';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // timeline (seconds)
+  const T_DIS = 10.5, T_NAME = 15.3, T_BTN = 22;
+
+  let W, H, dpr, FS, CW, CH, cols, rows, S, cx, cy;
+  let zb, cb, cr, cg, cbl, cch;
+  let stars = [], ripples = [], parts = [], floaters = [], sparkles = [], heartPts = [];
+  let nameLayout = null;
+  let t = 0, ang = 0.6, last = 0, dissolved = false, nextFloat = 0, nextRipple = 0;
+
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const smooth = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  // ---------- lotus model ----------
+  const RINGS = [
+    { n: 10, L: 1.20, Wd: 0.30, bud: 0.30, open: 0.92, r0: 0.15, ph: 0.0, cup: 0.50, bend: 0.16, y0: 0.00, base: [255, 196, 222], tip: [236, 48, 132] },
+    { n: 8,  L: 1.12, Wd: 0.33, bud: 0.20, open: 0.58, r0: 0.12, ph: 0.5, cup: 0.58, bend: 0.10, y0: 0.03, base: [255, 206, 228], tip: [244, 72, 150] },
+    { n: 6,  L: 0.98, Wd: 0.36, bud: 0.10, open: 0.36, r0: 0.09, ph: 0.25, cup: 0.66, bend: 0.04, y0: 0.06, base: [255, 218, 234], tip: [252, 104, 170] },
+  ];
+  const petals = [];
+  RINGS.forEach((R, ri) => {
+    for (let i = 0; i < R.n; i++) {
+      petals.push({
+        ri, R,
+        phi: (2 * Math.PI * (i + R.ph)) / R.n + rnd(-0.06, 0.06),
+        L: R.L * rnd(0.94, 1.06),
+        dt: rnd(-0.07, 0.07),
+        tone: i % 2 ? 0.86 : 1.08,
+      });
+    }
+  });
+  const seeds = [];
+  for (let i = 0; i < 9; i++) { const a = i / 8 * Math.PI * 2, r = i === 8 ? 0 : 0.13; seeds.push([Math.cos(a) * r, Math.sin(a) * r]); }
+
+  let NU = 30, NV = 15;
+  let px, py, pz;
+
+  function layout() {
+    W = window.innerWidth; H = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    FS = Math.max(6, Math.min(12, Math.min(W, H) / 60));
+    ctx.font = `${FS}px ${MONO}`;
+    CW = ctx.measureText('M').width || FS * 0.6;
+    CH = FS * 1.02;
+    cols = Math.ceil(W / CW); rows = Math.ceil(H / CH);
+    const n = cols * rows;
+    zb = new Float32Array(n); cb = new Float32Array(n);
+    cr = new Float32Array(n); cg = new Float32Array(n); cbl = new Float32Array(n);
+    cch = new Uint16Array(n);
+    S = Math.min(W * 0.36, H * 0.28);
+    cx = W / 2; cy = H * 0.46;
+    NU = Math.ceil(clamp((1.3 * S) / CH * 1.7, 24, 90));
+    NV = Math.ceil(clamp((0.9 * S) / CW * 1.5, 12, 70));
+    px = new Float32Array(NU * NV); py = new Float32Array(NU * NV); pz = new Float32Array(NU * NV);
+
+    stars = [];
+    const ns = Math.round((W * H) / 9000);
+    for (let i = 0; i < ns; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, p: Math.random() * 6.28, s: rnd(0.4, 1.2), c: Math.random() < 0.5 ? '.' : '·' });
+
+    layoutFinale();
+    if (parts.length) assignTargets(false);
+  }
+
+  // ---------- z-buffer ASCII ----------
+  function clearBuf() { zb.fill(1e9); cch.fill(0); }
+  function put(sx, sy, z, b, r, g, bl, ch) {
+    const ix = (sx / CW) | 0, iy = (sy / CH) | 0;
+    if (ix < 0 || iy < 0 || ix >= cols || iy >= rows) return;
+    const k = iy * cols + ix;
+    if (z >= zb[k]) return;
+    zb[k] = z; cb[k] = b; cr[k] = r; cg[k] = g; cbl[k] = bl;
+    cch[k] = ch || RAMP.charCodeAt(Math.min(RAMP.length - 1, Math.max(0, (b * RAMP.length) | 0)));
+  }
+
+  // camera transform: rotate around Y by ang, pitch by al
+  let ca, sa, cp, sp, yc, grow;
+  const LX = -0.30, LY = 0.45, LZ = 0.84; // light
+  function proj(x, y, z, out) {
+    x *= grow; y = (y - yc) * grow; z *= grow;
+    const x1 = x * ca + z * sa, z1 = -x * sa + z * ca;
+    const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+    const pf = 5 / (5 - z2);
+    out[0] = cx + x1 * S * pf; out[1] = cy - y2 * S * pf; out[2] = -z2;
+    out[3] = x1; out[4] = y2; out[5] = z2;
+  }
+  const o6 = new Float32Array(6);
+
+  function renderFlower() {
+    clearBuf();
+    if (grow <= 0.001) return;
+    const o = ease(clamp((t - 2.0) / 4.6));
+    const breathe = 1 + 0.025 * Math.sin(t * 1.6) * o;
+
+    for (const P of petals) {
+      const R = P.R;
+      const ok = clamp((o - (2 - P.ri) * 0.12) / 0.76);
+      const e = ease(ok);
+      const th = lerp(R.bud, R.open + P.dt, e) * breathe;
+      const bend = lerp(-0.06, R.bend, e);
+      const cph = Math.cos(P.phi), sph = Math.sin(P.phi);
+      const st = Math.sin(th), ct = Math.cos(th);
+      const dx = st * cph, dy = ct, dz = st * sph;      // along petal
+      const tx = -sph, tz = cph;                        // across petal
+      const nx = -cph * ct, ny = st, nz = -sph * ct;    // inward normal
+      const bx = R.r0 * cph, by = R.y0, bz = R.r0 * sph;
+      const L = P.L;
+      // positions in camera space
+      for (let iu = 0; iu < NU; iu++) {
+        const u = iu / (NU - 1);
+        const w = R.Wd * Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(u, 1.16))), 0.8);
+        for (let iv = 0; iv < NV; iv++) {
+          const v = (iv / (NV - 1)) * 2 - 1;
+          const along = L * u, across = w * L * v;
+          const inn = L * (R.cup * v * v * w - bend * u * u);
+          proj(bx + dx * along + tx * across + nx * inn,
+               by + dy * along + ny * inn,
+               bz + dz * along + tz * across + nz * inn, o6);
+          const k = iu * NV + iv;
+          px[k] = o6[3]; py[k] = o6[4]; pz[k] = o6[5];
+        }
+      }
+      for (let iu = 0; iu < NU; iu++) {
+        const u = iu / (NU - 1);
+        for (let iv = 0; iv < NV; iv++) {
+          const k = iu * NV + iv;
+          const ku = (iu < NU - 1 ? k + NV : k - NV), kv = (iv < NV - 1 ? k + 1 : k - 1);
+          const ax = px[ku] - px[k], ay = py[ku] - py[k], az = pz[ku] - pz[k];
+          const qx = px[kv] - px[k], qy = py[kv] - py[k], qz = pz[kv] - pz[k];
+          let nX = ay * qz - az * qy, nY = az * qx - ax * qz, nZ = ax * qy - ay * qx;
+          const nl = Math.hypot(nX, nY, nZ) || 1;
+          const lam = Math.abs((nX * LX + nY * LY + nZ * LZ) / nl);
+          const v = (iv / (NV - 1)) * 2 - 1;
+          const vein = 0.9 + 0.1 * Math.cos(v * 9);
+          const b = clamp((0.45 + 0.70 * lam) * (0.70 + 0.30 * u) * vein * (0.88 + 0.12 * (pz[k] + 1)));
+          const edge = smooth(0.72, 1, Math.abs(v)) * (u > 0.08 ? 1 : 0);
+          const ringLift = [0.0, 0.08, 0.16][P.ri];
+          const bb = clamp((b * P.tone) * (1 - 0.75 * edge) + ringLift * (1 - edge));
+          const cu = Math.pow(u, 1.4);
+          const r = lerp(R.base[0], R.tip[0], cu), g = lerp(R.base[1], R.tip[1], cu), bl = lerp(R.base[2], R.tip[2], cu);
+          const pf = 5 / (5 - pz[k]);
+          put(cx + px[k] * S * pf, cy - py[k] * S * pf, -pz[k], bb, r, g, bl, 0);
+        }
+      }
+    }
+
+    // golden seed pod + stamens
+    const pod = clamp((o - 0.25) / 0.5);
+    if (pod > 0) {
+      const ps = 0.4 + 0.6 * easeOut(pod);
+      const top = 0.26 * ps, rp = 0.21 * ps;
+      const nr = Math.max(4, Math.ceil(rp * S / CW * 1.4));
+      for (let ir = 0; ir <= nr; ir++) {
+        const rr = (ir / nr) * rp, na = Math.max(6, Math.ceil(6.3 * rr * S / CW * 1.4));
+        for (let ia = 0; ia < na; ia++) {
+          const a = (ia / na) * Math.PI * 2;
+          const x = Math.cos(a) * rr, z = Math.sin(a) * rr;
+          let seed = false;
+          for (const s of seeds) if (Math.hypot(x - s[0] * ps, z - s[1] * ps) < 0.035 * ps) seed = true;
+          proj(x, top, z, o6);
+          const b = seed ? 0.35 : 0.78 + 0.22 * Math.sin(t * 3 + a * 3);
+          put(o6[0], o6[1], o6[2], b, seed ? 190 : 255, seed ? 120 : 205, seed ? 30 : 90, seed ? 111 : 0);
+        }
+      }
+      const nst = 70;
+      for (let i = 0; i < nst; i++) {
+        const a = (i / nst) * Math.PI * 2 + 0.05 * Math.sin(i * 7.3);
+        for (let j = 0; j <= 6; j++) {
+          const s = j / 6;
+          const rr = lerp(0.16, 0.36, s) * ps, yy = lerp(0.12, 0.30 + 0.06 * Math.sin(i * 3.1), s) * ps;
+          proj(Math.cos(a) * rr, yy, Math.sin(a) * rr, o6);
+          const tip = j >= 5;
+          put(o6[0], o6[1], o6[2], tip ? 0.95 : 0.55, 255, tip ? 225 : 190, tip ? 120 : 70, tip ? 42 : 0);
+        }
+      }
+    }
+
+    // water ripples
+    for (const rp of ripples) {
+      const age = (t - rp.t0) / 4.6;
+      if (age < 0 || age > 1) continue;
+      const R = lerp(0.9, 1.9, easeOut(age)), fade = Math.sin(Math.PI * age) * 0.45;
+      const na = Math.ceil(6.3 * R * S / CW);
+      for (let i = 0; i < na; i++) {
+        const a = (i / na) * Math.PI * 2;
+        proj(Math.cos(a) * R, -0.02, Math.sin(a) * R, o6);
+        put(o6[0], o6[1], o6[2] + 50, fade, 120, 175, 235, 126);
+      }
+    }
+  }
+
+  function drawCells() {
+    ctx.font = `${FS}px ${MONO}`;
+    ctx.textBaseline = 'top';
+    for (let iy = 0; iy < rows; iy++) {
+      for (let ix = 0; ix < cols; ix++) {
+        const k = iy * cols + ix;
+        if (!cch[k]) continue;
+        const m = 0.45 + 0.75 * cb[k];
+        ctx.fillStyle = `rgb(${Math.min(255, cr[k] * m) | 0},${Math.min(255, cg[k] * m) | 0},${Math.min(255, cbl[k] * m) | 0})`;
+        ctx.fillText(String.fromCharCode(cch[k]), ix * CW, iy * CH);
+      }
+    }
+  }
+
+  // ---------- finale layout ----------
+  function heartXY(a) { // classic heart curve, y down; a=0 top dip, a=PI bottom tip
+    const s = Math.sin(a);
+    return [16 * s * s * s, -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a))];
+  }
+  let heartIn = [];
+  function layoutFinale() {
+    const hk = Math.min((W * 0.9) / 34, (H * 0.6) / 30);
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (let i = 0; i < 720; i++) {
+      const [x, y] = heartXY(i / 720 * Math.PI * 2);
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    const hx = W / 2, hy = H * 0.48;
+    const ox = hx - (x0 + x1) / 2 * hk, oy = hy - (y0 + y1) / 2 * hk;
+    const HF = FS * 1.35, HCW = CW * 1.35;
+    heartPts = [];
+    let acc = 0, px0 = null, py0 = null;
+    const fine = 3000, step = HCW * 0.95;
+    const path = new Path2D();
+    for (let i = 0; i <= fine; i++) {
+      const a = (i / fine) * Math.PI * 2;
+      const [x, y] = heartXY(a);
+      const X = ox + x * hk, Y = oy + y * hk;
+      if (i === 0) path.moveTo(X, Y); else path.lineTo(X, Y);
+      if (px0 !== null) acc += Math.hypot(X - px0, Y - py0);
+      px0 = X; py0 = Y;
+      if (i === 0 || acc >= step) {
+        acc = 0;
+        const o = 1 - Math.abs(a - Math.PI) / Math.PI; // 1 at bottom tip
+        heartPts.push({ x: X, y: Y, o, seed: Math.random() * 100, inner: false });
+        heartPts.push({ x: hx + (X - hx) * 0.93, y: hy + (Y - hy) * 0.93, o, seed: Math.random() * 100, inner: true });
+      }
+    }
+    // faint dotted fill inside the heart
+    heartIn = [];
+    const oc = document.createElement('canvas').getContext('2d');
+    for (let y = 0; y < H; y += CH * 1.6) {
+      for (let x = (Math.round(y / (CH * 1.6)) % 2) * CW * 1.6; x < W; x += CW * 3.2) {
+        if (oc.isPointInPath(path, x, y) && !oc.isPointInStroke(path, x, y)) {
+          const d = Math.hypot(x - hx, y - hy);
+          heartIn.push({ x, y, d, c: Math.random() < 0.5 ? '.' : ':' });
+        }
+      }
+    }
+    // name: centred in the heart, measured by its real ink box
+    ctx.font = `italic 600 100px ${NAME_FONT}`;
+    const w100 = ctx.measureText(NAME).width || 260;
+    const maxW = 32 * hk * 0.5;
+    const fp = Math.min(100 * maxW / w100, hk * 10);
+    ctx.font = `italic 600 ${fp}px ${NAME_FONT}`;
+    ctx.textAlign = 'center';
+    const m = ctx.measureText(NAME);
+    const asc = m.actualBoundingBoxAscent || fp * 0.62, desc = m.actualBoundingBoxDescent || 0;
+    const left = m.actualBoundingBoxLeft !== undefined ? hx - m.actualBoundingBoxLeft : hx - m.width / 2;
+    const right = m.actualBoundingBoxRight !== undefined ? hx + m.actualBoundingBoxRight : hx + m.width / 2;
+    // centre the ink box horizontally and vertically on the heart centre
+    const shiftX = hx - (left + right) / 2;
+    // centre the whole group (name + ornament line under it) on the heart centre
+    const down = hk * 2.0;                           // lowered, still clear of the heart outline
+    const base = hy + (asc - desc) / 2 + down;
+    ctx.textAlign = 'start';
+    const nameLeft = hx - m.width / 2 + shiftX;
+    nameLayout = { x: hx + shiftX, base, fp, hk, hx, hy, w: m.width, asc, left: nameLeft, HF, HCW };
+    sparkles = [];
+    for (let i = 0; i < 30; i++) {
+      const a = Math.random() * Math.PI * 2, r = rnd(18, 27) * hk;
+      sparkles.push({ x: hx + Math.cos(a) * r, y: hy + Math.sin(a) * r * 0.9, p: Math.random() * 6.28, sp: rnd(1.2, 2.6), gold: Math.random() < 0.5 });
+    }
+    for (let i = 0; i < 8; i++) {
+      sparkles.push({ x: hx + rnd(-0.6, 0.6) * m.width, y: base - asc * rnd(-0.4, 1.4), p: Math.random() * 6.28, sp: rnd(1.5, 3), gold: true });
+    }
+  }
+
+  function nameTargets() {
+    const L = nameLayout;
+    const oc = document.createElement('canvas');
+    oc.width = Math.ceil(W); oc.height = Math.ceil(H);
+    const o = oc.getContext('2d');
+    o.fillStyle = '#fff';
+    o.font = `italic 600 ${L.fp}px ${NAME_FONT}`;
+    o.textAlign = 'center'; o.textBaseline = 'alphabetic';
+    o.fillText(NAME, L.x, L.base);
+    const data = o.getImageData(0, 0, oc.width, oc.height).data;
+    const out = [];
+    const sx = CW * 0.42, sy = CH * 0.36;
+    for (let y = 0; y < oc.height; y += sy) {
+      for (let x = 0; x < oc.width; x += sx) {
+        const i = ((y | 0) * oc.width + (x | 0)) * 4 + 3;
+        if (data[i] > 70) out.push([x - CW / 2, y - CH / 2]);
+      }
+    }
+    return out;
+  }
+  function nameColor(x, y) {
+    const L = nameLayout, k = Math.pow(clamp((L.base - y) / L.asc), 1.3);
+    return [lerp(255, 236, k), lerp(200, 52, k), lerp(224, 136, k)];
+  }
+
+  // ---------- dissolve into particles ----------
+  function dissolve() {
+    dissolved = true;
+    parts = [];
+    let minx = 1e9, maxx = -1e9;
+    for (let iy = 0; iy < rows; iy++) for (let ix = 0; ix < cols; ix++) {
+      const k = iy * cols + ix;
+      if (!cch[k] || cch[k] === 126) continue;
+      const m = 0.45 + 0.75 * cb[k];
+      const x = ix * CW, y = iy * CH;
+      minx = Math.min(minx, x); maxx = Math.max(maxx, x);
+      parts.push({ x, y, vx: 0, vy: 0, ch: String.fromCharCode(cch[k]),
+        r: Math.min(255, cr[k] * m), g: Math.min(255, cg[k] * m), b: Math.min(255, cbl[k] * m),
+        a: 1, rel: 0, tr: 0, seed: Math.random() * 100 });
+    }
+    const span = Math.max(1, maxx - minx);
+    for (const p of parts) p.rel = T_DIS + (1 - (p.x - minx) / span) * 1.5 + rnd(0, 0.5);
+    assignTargets(true);
+  }
+  function assignTargets(fresh) {
+    const tg = nameTargets();
+    for (let i = tg.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [tg[i], tg[j]] = [tg[j], tg[i]]; }
+    if (fresh) {
+      // pick which particles go to the name; spawn extra from the golden heart if short
+      const idx = parts.map((_, i) => i).sort(() => Math.random() - 0.5);
+      while (idx.length < tg.length && parts.length) {
+        const src = parts[(Math.random() * parts.length) | 0];
+        parts.push({ ...src, a: 0, seed: Math.random() * 100, rel: src.rel + rnd(0, 0.4), ghost: true });
+        idx.push(parts.length - 1);
+      }
+      for (const p of parts) p.tx = null;
+      tg.forEach((q, i) => {
+        const p = parts[idx[i]];
+        p.tx = q[0]; p.ty = q[1];
+        p.tr = Math.max(p.rel + 0.6, T_DIS + 1.6 + rnd(0, 1.3));
+        p.dur = rnd(1.6, 2.1);
+      });
+    } else {
+      const targeted = parts.filter(p => p.tx != null);
+      targeted.forEach((p, i) => { const q = tg[i % Math.max(1, tg.length)]; if (q) { p.tx = q[0]; p.ty = q[1]; } });
+    }
+  }
+
+  function updateParts(dt) {
+    for (const p of parts) {
+      if (t < p.rel) continue;
+      if (p.tx != null && t >= p.tr) {
+        if (p.p0x === undefined) {
+          p.p0x = p.x; p.p0y = p.y;
+          const vm = Math.hypot(p.vx, p.vy), cap = 260;
+          const f = vm > cap ? cap / vm : 1;
+          p.v0x = p.vx * f; p.v0y = p.vy * f;
+        }
+        const s = clamp((t - p.tr) / p.dur);
+        const h00 = 2 * s * s * s - 3 * s * s + 1, h10 = s * s * s - 2 * s * s + s, h01 = -2 * s * s * s + 3 * s * s;
+        p.x = h00 * p.p0x + h10 * p.dur * p.v0x + h01 * p.tx;
+        p.y = h00 * p.p0y + h10 * p.dur * p.v0y + h01 * p.ty;
+        p.arr = s;
+        if (p.ghost) p.a = Math.min(1, p.a + dt * 1.5);
+        continue;
+      }
+      const sw = Math.sin(p.y * 0.018 + t * 2.1 + p.seed) * 70;
+      p.vx += (110 + 50 * Math.sin(p.seed + t)) * dt;
+      p.vy += (-30 + sw) * dt;
+      p.vx *= 1 - 0.55 * dt; p.vy *= 1 - 0.55 * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.ghost) p.a = Math.min(1, p.a + dt * 1.2);
+      else if (p.tx == null) p.a = Math.max(0, p.a - dt * rnd(0.25, 0.6));
+      if (Math.random() < 0.04) p.ch = FLY[(Math.random() * FLY.length) | 0];
+    }
+  }
+
+  function drawParts() {
+    ctx.textBaseline = 'top';
+    const waveX = nameLayout.left - 80 + (((t - T_NAME) * 0.38) % 1.6) * (nameLayout.w + 160);
+    ctx.font = `${FS}px ${MONO}`;
+    for (let pass = 0; pass < 2; pass++) {
+      if (pass === 1) ctx.font = `bold ${FS * 1.1}px ${MONO}`;
+      for (const p of parts) {
+        const isName = !!p.arr;
+        if ((pass === 1) !== isName) continue;
+        let a = p.a;
+        if (a <= 0.01) continue;
+        let r = p.r, g = p.g, b = p.b;
+        if (isName) {
+          const [nr, ng, nb] = nameColor(p.x, p.y + CH / 2);
+          const k = smooth(0, 1, p.arr);
+          r = lerp(r, nr, k); g = lerp(g, ng, k); b = lerp(b, nb, k);
+          if (p.arr >= 1) {
+            const hl = t > T_NAME ? Math.exp(-Math.pow((p.x - waveX) / 45, 2)) : 0;
+            r = lerp(r, 255, hl); g = lerp(g, 232, hl); b = lerp(b, 242, hl);
+            a *= 0.82 + 0.18 * Math.sin(t * 5 + p.seed);
+            if (Math.random() < 0.015) p.ch = NAMECH[(Math.random() * NAMECH.length) | 0];
+          }
+        }
+        ctx.globalAlpha = a;
+        ctx.fillStyle = `rgb(${r | 0},${g | 0},${b | 0})`;
+        ctx.fillText(p.ch, p.x, p.y);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ---------- ASCII decorations ----------
+  const NAMECH = '@#%&8$B';
+  function beat(tt) { const k = tt % 1.3; return Math.exp(-Math.pow((k - 0.1) / 0.07, 2)) + 0.6 * Math.exp(-Math.pow((k - 0.32) / 0.07, 2)); }
+  const OUTCH = '@#%&';
+
+  function drawFinale() {
+    const L = nameLayout;
+    const k = smooth(T_NAME - 0.6, T_NAME + 1.6, t);
+    const bt = beat(t);
+    // soft warm light behind the heart (same glow the lotus had)
+    const gr = ctx.createRadialGradient(L.hx, L.hy, 0, L.hx, L.hy, L.hk * 20);
+    gr.addColorStop(0, `rgba(255,90,160,${(0.16 + 0.05 * bt) * k})`);
+    gr.addColorStop(0.55, `rgba(150,40,120,${0.06 * k})`);
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    const hb = 1 + 0.035 * bt;
+    // dotted fill, rippling outward with each heartbeat
+    const fillK = smooth(T_NAME + 1.6, T_NAME + 3.0, t);
+    if (fillK > 0) {
+      ctx.font = `${FS}px ${MONO}`;
+      ctx.fillStyle = '#ff8cc0';
+      for (const d of heartIn) {
+        const ring = Math.exp(-Math.pow(((t % 1.3) * L.hk * 30 - d.d) / (L.hk * 3), 2));
+        ctx.globalAlpha = fillK * (0.10 + 0.35 * ring);
+        ctx.fillText(d.c, L.hx + (d.x - L.hx) * hb, L.hy + (d.y - L.hy) * hb);
+      }
+    }
+    // outline drawn in characters, from the bottom tip upwards
+    ctx.font = `bold ${L.HF}px ${MONO}`;
+    for (const h of heartPts) {
+      const appear = T_NAME + 0.2 + (1 - h.o) * 1.9;
+      const s = clamp((t - appear) / 0.35);
+      if (s <= 0) continue;
+      let ch;
+      if (s < 0.34) ch = '.'; else if (s < 0.67) ch = '+';
+      else {
+        if (!h.ch || Math.random() < 0.01) h.ch = h.inner ? '*+o'[(Math.random() * 3) | 0] : OUTCH[(Math.random() * OUTCH.length) | 0];
+        ch = h.ch;
+      }
+      const lum = 0.75 + 0.25 * bt + 0.1 * Math.sin(t * 3 + h.seed);
+      const c = h.inner ? [255, 150, 196] : [255, 82, 150];
+      ctx.globalAlpha = (h.inner ? 0.75 : 1) * Math.min(1, s * 2);
+      ctx.fillStyle = `rgb(${Math.min(255, c[0] * lum) | 0},${Math.min(255, c[1] * lum) | 0},${Math.min(255, c[2] * lum) | 0})`;
+      ctx.fillText(ch, L.hx + (h.x - L.hx) * hb, L.hy + (h.y - L.hy) * hb);
+    }
+    // ASCII ornament under the name
+    const orn = '.  :  *  <3  *  :  .';
+    const ok = smooth(T_NAME + 1.0, T_NAME + 2.4, t);
+    if (ok > 0) {
+      ctx.font = `bold ${FS * 1.2}px ${MONO}`;
+      const half = Math.ceil((orn.length / 2) * ok);
+      const mid = orn.length / 2;
+      const shown = orn.split('').map((c, i) => (Math.abs(i - mid + 0.5) < half ? c : ' ')).join('');
+      ctx.globalAlpha = ok;
+      ctx.fillStyle = '#ffd27a';
+      ctx.fillText(shown, L.hx, L.base + L.fp * 0.28);
+    }
+    // twinkling sparkles: . -> + -> *
+    ctx.font = `bold ${FS * 1.3}px ${MONO}`;
+    for (const s of sparkles) {
+      const a = clamp((t - T_NAME - 0.5) / 1.2) * Math.pow(0.5 + 0.5 * Math.sin(t * s.sp + s.p), 2);
+      if (a < 0.05) continue;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = s.gold ? '#ffe3a3' : '#ffd6e8';
+      ctx.fillText(a < 0.3 ? '.' : a < 0.65 ? '+' : '*', s.x, s.y);
+    }
+    ctx.globalAlpha = 1;
+    ctx.textAlign = 'start'; ctx.textBaseline = 'top';
+  }
+
+  // ---------- floating ASCII hearts ----------
+  const HEART_ART = [' ## ## ', '#######', '#######', ' ##### ', '  ###  ', '   #   '];
+  const FCOL = ['#ff5c9d', '#ff8cc0', '#ffb3d1', '#ff3d7f', '#ffd27a'];
+  function updateFloaters(dt) {
+    if (t > T_NAME + 0.8 && t > nextFloat) {
+      nextFloat = t + rnd(0.3, 0.6);
+      const fs = FS * rnd(0.7, 1.25);
+      floaters.push({ x: rnd(0.04, 0.96) * W, y: H + fs * 6, vy: rnd(30, 60), fs, ph: Math.random() * 6.28, sw: rnd(8, 24),
+        col: FCOL[(Math.random() * FCOL.length) | 0], ch: '*@#%o'[(Math.random() * 5) | 0], born: t, small: Math.random() < 0.25 });
+    }
+    for (const f of floaters) f.y -= f.vy * dt;
+    floaters = floaters.filter(f => f.y > -f.fs * 8);
+  }
+  function drawFloaters() {
+    ctx.textBaseline = 'top';
+    for (const f of floaters) {
+      const life = clamp((t - f.born) / 0.8) * clamp(f.y / (H * 0.35));
+      const x = f.x + Math.sin(t * 1.4 + f.ph) * f.sw;
+      ctx.globalAlpha = life * 0.8;
+      ctx.fillStyle = f.col;
+      ctx.font = `bold ${f.fs}px ${MONO}`;
+      if (f.small) { ctx.fillText('<3', x, f.y); continue; }
+      const cw = f.fs * 0.6;
+      for (let r = 0; r < HEART_ART.length; r++) {
+        const row = HEART_ART[r];
+        for (let c = 0; c < row.length; c++) if (row[c] === '#') ctx.fillText(f.ch, x + (c - 3) * cw, f.y + r * f.fs * 0.95);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ---------- main loop ----------
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    last = now; t += dt;
+
+    ctx.fillStyle = '#07040b';
+    ctx.fillRect(0, 0, W, H);
+
+    // background stars
+    ctx.font = `${FS}px ${MONO}`; ctx.textBaseline = 'top';
+    for (const s of stars) {
+      ctx.globalAlpha = 0.12 + 0.18 * (0.5 + 0.5 * Math.sin(t * s.s + s.p));
+      ctx.fillStyle = '#c9a6d8';
+      ctx.fillText(s.c, s.x, s.y);
+    }
+    ctx.globalAlpha = 1;
+
+    if (!dissolved) {
+      grow = easeOut(clamp((t - 0.3) / 3.4)) * (t < 1.2 ? 0.25 + 0.75 * smooth(0.3, 1.2, t) : 1);
+      const open = ease(clamp((t - 2.0) / 4.6));
+      const spin = 1 - smooth(T_DIS - 1.6, T_DIS, t);
+      ang += dt * (0.55 - 0.25 * open) * spin;
+      const al = 0.22 + 0.40 * open;
+      ca = Math.cos(ang); sa = Math.sin(ang); cp = Math.cos(al); sp = Math.sin(al);
+      yc = lerp(0.6, 0.5, open);
+      if (open > 0.6 && t > nextRipple) { ripples.push({ t0: t }); nextRipple = t + 2.3; }
+
+      // soft bloom glow
+      const gk = 0.25 + 0.75 * open;
+      const gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, S * 1.7 * Math.max(0.15, grow));
+      gr.addColorStop(0, `rgba(255,110,175,${0.16 * gk})`);
+      gr.addColorStop(0.45, `rgba(170,50,130,${0.07 * gk})`);
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+
+      renderFlower();
+      if (t >= T_DIS) dissolve();
+      else drawCells();
+    }
+    if (dissolved) {
+      updateParts(dt);
+      if (t > T_NAME - 0.6) drawFinale();
+      updateFloaters(dt);
+      drawFloaters();
+      drawParts();
+    }
+    if (t > T_BTN && !btn.classList.contains('show')) btn.classList.add('show');
+    requestAnimationFrame(frame);
+  }
+
+  function restart() {
+    t = 0; ang = 0.6; dissolved = false; parts = []; ripples = []; floaters = []; nextFloat = 0; nextRipple = 0;
+    for (const h of heartPts) h.ch = null;
+    btn.classList.remove('show');
+  }
+  btn.addEventListener('click', restart);
+
+  let rz;
+  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 120); });
+
+  layout();
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load(`italic 600 64px ${NAME_FONT}`, NAME).then(() => { layoutFinale(); if (parts.length) assignTargets(false); }).catch(() => {});
+  }
+  if (reduce) { t = T_DIS - 0.01; grow = 1; }
+  requestAnimationFrame(now => { last = now; requestAnimationFrame(frame); });
+})();
+</script>
+
+</body>
+</html>
