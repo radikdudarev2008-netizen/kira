@@ -336,8 +336,9 @@ body {
     // centre the ink box horizontally and vertically on the heart centre
     const shiftX = hx - (left + right) / 2;
     // centre the whole group (name + ornament line under it) on the heart centre
-    const down = hk * 2.0;                           // lowered, still clear of the heart outline
-    const base = hy + (asc - desc) / 2 + down;
+    // name's ink centre at 40% of the heart height from the top (matches the desktop look the user approved)
+    const nameMid = oy + (y0 + 0.40 * (y1 - y0)) * hk;
+    const base = nameMid + (asc - desc) / 2;
     ctx.textAlign = 'start';
     const nameLeft = hx - m.width / 2 + shiftX;
     nameLayout = { x: hx + shiftX, base, fp, hk, hx, hy, w: m.width, asc, left: nameLeft, HF, HCW };
